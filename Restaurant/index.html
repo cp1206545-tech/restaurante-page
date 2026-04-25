@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Dorée — Alta Cocina</title>
+<link href="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/css2.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#d4af64;--gold2:#c9a252;--bg:#0e0b08;--bg2:#13100c;--bg3:#1a1510;
+  --text:#f0ead8;--muted:#9a8c78;--dim:#7a6e60;--faint:#5a4f42;
+  --border:rgba(212,175,100,0.2);--border2:rgba(212,175,100,0.35);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(14,11,8,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);transition:all 0.3s;}
+.logo{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);letter-spacing:3px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:1px;background:var(--gold);transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(14,11,8,0.98);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;font-family:'Playfair Display',serif;}
+.mobile-menu a:hover{color:var(--gold);}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;opacity:0.18;}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(14,11,8,0.3) 0%,rgba(14,11,8,0.85) 70%);}
+.hero-content{position:relative;z-index:1;max-width:700px;}
+.hero-tag{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s 0.2s forwards;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,72px);line-height:1.1;color:#f5eed8;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.4s forwards;}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero p{font-size:15px;color:var(--muted);max-width:460px;margin:0 auto 2.5rem;line-height:1.9;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.6s forwards;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.8s forwards;}
+.btn-gold{background:var(--gold);color:var(--bg);padding:14px 32px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;font-weight:500;transition:all 0.3s;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--gold);padding:14px 32px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;border:1px solid var(--border2);cursor:pointer;font-weight:400;transition:all 0.3s;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(212,175,100,0.06);}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.5;}
+.scroll-hint span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollDown 1.5s infinite;}
+
+/* ===== DIVIDER ===== */
+.divider{display:flex;align-items:center;gap:1.5rem;padding:2.5rem 4rem;justify-content:center;}
+.divider::before,.divider::after{content:'';flex:1;max-width:200px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+.divider::after{background:linear-gradient(to left,transparent,var(--gold));}
+.divider span{color:var(--gold);font-size:16px;}
+
+/* ===== SECTIONS ===== */
+section{padding:5rem 4rem;}
+.section-label{text-align:center;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);text-align:center;color:#f5eed8;margin-bottom:3rem;}
+
+/* ===== MENU ===== */
+.menu-section{background:var(--bg);}
+.menu-tabs{display:flex;justify-content:center;margin-bottom:2.5rem;border:1px solid var(--border);width:fit-content;margin-left:auto;margin-right:auto;}
+.tab{padding:12px 28px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--muted);background:transparent;border:none;font-family:'Jost',sans-serif;transition:all 0.3s;}
+.tab.active{background:rgba(212,175,100,0.12);color:var(--gold);}
+.tab:hover:not(.active){color:#c8b89a;}
+.menu-panel{display:none;animation:fadeIn 0.4s ease;}
+.menu-panel.active{display:block;}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(212,175,100,0.1);}
+.menu-item{background:var(--bg);padding:1.75rem;transition:background 0.3s;}
+.menu-item:hover{background:#15110d;}
+.menu-item-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;}
+.item-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--text);font-weight:400;}
+.item-price{color:var(--gold);font-size:16px;font-weight:300;white-space:nowrap;margin-left:1rem;}
+.item-desc{font-size:13px;color:var(--dim);line-height:1.7;font-weight:300;}
+.item-tag{display:inline-block;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:rgba(212,175,100,0.1);color:var(--gold);padding:3px 10px;margin-top:0.75rem;}
+
+/* ===== GALLERY ===== */
+.gallery-section{background:var(--bg2);padding:5rem 4rem;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:260px 260px;gap:8px;}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative;}
+.gallery-item:first-child{grid-row:1/3;grid-column:1/2;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease,filter 0.4s;}
+.gallery-item::after{content:'';position:absolute;inset:0;background:rgba(14,11,8,0.3);transition:opacity 0.3s;}
+.gallery-item:hover img{transform:scale(1.05);filter:brightness(1.1);}
+.gallery-item:hover::after{opacity:0;}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;}
+.lightbox-close{position:absolute;top:2rem;right:2rem;color:var(--gold);font-size:2rem;cursor:pointer;background:none;border:none;font-family:'Playfair Display',serif;line-height:1;}
+
+/* ===== EXPERIENCE ===== */
+.experience{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:0;}
+.exp-item{padding:2rem;border:1px solid var(--border);text-align:center;transition:border-color 0.3s,background 0.3s;}
+.exp-item:hover{border-color:var(--gold);background:rgba(212,175,100,0.04);}
+.exp-icon{font-size:32px;margin-bottom:1.25rem;display:block;}
+.exp-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);margin-bottom:0.75rem;}
+.exp-text{font-size:13px;color:var(--dim);line-height:1.8;font-weight:300;}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--bg);}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.test-card{border:1px solid var(--border);padding:2rem;position:relative;transition:border-color 0.3s;}
+.test-card:hover{border-color:var(--border2);}
+.test-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;}
+.test-author{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.test-stars{color:var(--gold);font-size:12px;margin-bottom:1rem;letter-spacing:3px;}
+.quote-mark{position:absolute;top:1rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:60px;color:rgba(212,175,100,0.08);line-height:1;}
+
+/* ===== RESERVATION ===== */
+.reservation{background:var(--bg2);}
+.res-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:900px;margin:0 auto;}
+.res-info h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:1rem;}
+.res-info p{font-size:14px;color:var(--dim);line-height:1.9;font-weight:300;margin-bottom:1.5rem;}
+.res-hours{border-top:1px solid var(--border);padding-top:1.5rem;}
+.res-hours p{font-size:13px;color:var(--muted);margin-bottom:0.4rem;display:flex;justify-content:space-between;}
+.res-hours span{color:var(--gold);}
+.inp{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);color:var(--text);padding:13px 16px;font-family:'Jost',sans-serif;font-size:13px;outline:none;transition:border-color 0.3s;margin-bottom:1rem;}
+.inp::placeholder{color:var(--faint);}
+.inp:focus{border-color:var(--border2);}
+select.inp{cursor:pointer;}
+select.inp option{background:var(--bg2);color:var(--text);}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.inp-row .inp{margin-bottom:0;}
+.inp-row{margin-bottom:1rem;}
+.form-msg{display:none;padding:1rem;text-align:center;font-size:13px;letter-spacing:1px;margin-top:1rem;}
+.form-msg.success{background:rgba(212,175,100,0.1);color:var(--gold);border:1px solid var(--border);}
+.form-msg.error{background:rgba(180,60,60,0.1);color:#e07070;border:1px solid rgba(180,60,60,0.3);}
+
+/* ===== LOCATION ===== */
+.location-section{background:var(--bg);padding:5rem 4rem;}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:900px;margin:0 auto;}
+.loc-info h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:1.5rem;}
+.loc-detail{display:flex;gap:1rem;margin-bottom:1.25rem;align-items:flex-start;}
+.loc-icon{color:var(--gold);font-size:16px;margin-top:2px;min-width:20px;}
+.loc-text{font-size:14px;color:var(--dim);line-height:1.7;}
+.loc-text strong{color:var(--muted);display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.25rem;font-weight:400;}
+.map-box{background:var(--bg3);border:1px solid var(--border);height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.map-box iframe{width:100%;height:100%;border:none;filter:invert(0.9) hue-rotate(180deg) saturate(0.3);}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 4rem;}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.foot-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--text);margin-bottom:1rem;}
+.foot-col p,.foot-col a{font-size:13px;color:var(--dim);line-height:2;display:block;text-decoration:none;transition:color 0.3s;}
+.foot-col a:hover{color:var(--gold);}
+.foot-social{display:flex;gap:1rem;margin-top:1rem;}
+.social-btn{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;cursor:pointer;transition:all 0.3s;text-decoration:none;}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);}
+.foot-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.foot-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);letter-spacing:3px;}
+.foot-copy{font-size:12px;color:var(--faint);}
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem;}
+.wa-btn{width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,0.35);transition:transform 0.3s;}
+.wa-btn:hover{transform:scale(1.08);}
+.wa-btn svg{width:26px;height:26px;fill:white;}
+.wa-tip{background:var(--bg2);border:1px solid var(--border);padding:6px 14px;font-size:12px;color:var(--gold);letter-spacing:1px;white-space:nowrap;opacity:0;animation:fadeIn 0.5s 1.5s forwards;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scrollDown{0%{opacity:1;transform:scaleY(1);}100%{opacity:0;transform:scaleY(0);transform-origin:top;}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav{padding:1.2rem 2rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:4rem 2rem;}
+  .divider{padding:2rem;}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gallery-item:first-child{grid-row:auto;grid-column:auto;}
+  .exp-grid{grid-template-columns:1fr;}
+  .test-grid{grid-template-columns:1fr;}
+  .res-wrap{grid-template-columns:1fr;gap:3rem;}
+  .loc-grid{grid-template-columns:1fr;gap:2rem;}
+  .foot-grid{grid-template-columns:1fr;}
+  .foot-bottom{flex-direction:column;text-align:center;}
+  .menu-tabs{flex-wrap:wrap;}
+  .inp-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav{padding:1rem 1.5rem;}
+  .hero{padding:7rem 1.5rem 4rem;}
+  section{padding:3.5rem 1.5rem;}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .gallery-section{padding:4rem 1.5rem;}
+  .location-section{padding:4rem 1.5rem;}
+  footer{padding:2.5rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">MAISON DORÉE</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="toggleMenu()">Menú</a>
+  <a href="#galeria" onclick="toggleMenu()">Galería</a>
+  <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+  <a href="#reservas" onclick="toggleMenu()">Reservas</a>
+  <a href="#ubicacion" onclick="toggleMenu()">Ubicación</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">— Haute Cuisine · Desde 1987 —</div>
+    <h1>Una experiencia<br>que no <em>olvidarás</em></h1>
+    <p>Cada plato es una obra de arte. Ingredientes de temporada, técnica francesa clásica y una atmósfera que transforma la noche.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('reservas').scrollIntoView({behavior:'smooth'})">Reservar mesa</button>
+      <button class="btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Ver menú</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- MENU -->
+<section class="menu-section reveal" id="menu">
+  <div class="section-label">— Lo mejor de nuestra cocina —</div>
+  <h2 class="section-title">Menú del Chef</h2>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="switchTab(this,'entrantes')">Entrantes</button>
+    <button class="tab" onclick="switchTab(this,'principales')">Principales</button>
+    <button class="tab" onclick="switchTab(this,'postres')">Postres</button>
+    <button class="tab" onclick="switchTab(this,'vinos')">Vinos</button>
+  </div>
+
+  <div class="menu-panel active" id="entrantes">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Carpaccio de res</div><div class="item-price">$18</div></div><div class="item-desc">Láminas finas de res, alcaparras, parmesano 24 meses, rúcula silvestre y aceite de trufa blanca.</div><span class="item-tag">✦ Firma del chef</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Foie gras poêlé</div><div class="item-price">$24</div></div><div class="item-desc">Hígado de pato salteado, brioche tostado, confit de higos y reducción de Oporto.</div><span class="item-tag">◈ Temporada</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Velouté de espárragos</div><div class="item-price">$14</div></div><div class="item-desc">Crema ligera de espárragos blancos, espuma de parmesano y crujiente de jamón ibérico.</div></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Ceviche de langostinos</div><div class="item-price">$22</div></div><div class="item-desc">Langostinos frescos, leche de tigre de maracuyá, aguacate, chile ají amarillo y cilantro.</div><span class="item-tag">★ Favorito</span></div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="principales">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Filete Wellington</div><div class="item-price">$48</div></div><div class="item-desc">Lomo de res en costra de hongos y hojaldre, salsa de vino tinto y puré de patata trufado.</div><span class="item-tag">✦ Firma del chef</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Homard à la crème</div><div class="item-price">$62</div></div><div class="item-desc">Langosta entera a la parrilla, bisque reducido, mantequilla de hierbas y tagliatelle fresco.</div><span class="item-tag">★ Favorito</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Pato a la naranja</div><div class="item-price">$38</div></div><div class="item-desc">Magret de pato confitado, reducción de naranja y Grand Marnier, risotto de hongos silvestres.</div></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Salmón en costra</div><div class="item-price">$34</div></div><div class="item-desc">Salmón atlántico en costra de hierbas, beurre blanc de alcaparras y vegetales de temporada.</div><span class="item-tag">◈ Temporada</span></div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="postres">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Soufflé de chocolate</div><div class="item-price">$16</div></div><div class="item-desc">Soufflé caliente de chocolate Valrhona 70%, centro fundente y helado de vainilla bourbon.</div><span class="item-tag">✦ Firma del chef</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Tarte Tatin</div><div class="item-price">$12</div></div><div class="item-desc">Tarta invertida de manzana caramelizada, hojaldre artesanal y crème fraîche con calvados.</div></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Crème brûlée</div><div class="item-price">$11</div></div><div class="item-desc">Crema a la vainilla de Madagascar, costra de azúcar quemada y coulis de frutos rojos.</div><span class="item-tag">★ Favorito</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Mille-feuille</div><div class="item-price">$13</div></div><div class="item-desc">Capas de hojaldre caramelizado, crema pastelera de vainilla y frambuesas frescas.</div></div>
+    </div>
+  </div>
+
+  <div class="menu-panel" id="vinos">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Château Margaux 2018</div><div class="item-price">$180</div></div><div class="item-desc">Burdeos, Francia. Notas de cassis, ciruela oscura y especias. Estructura tánica elegante y larga persistencia.</div><span class="item-tag">★ Gran reserva</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Puligny-Montrachet 2020</div><div class="item-price">$120</div></div><div class="item-desc">Borgoña blanca. Chardonnay mineral con aromas de flores blancas, miel y avellana tostada.</div></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Opus One 2019</div><div class="item-price">$240</div></div><div class="item-desc">Napa Valley. Cabernet Sauvignon de autor, chocolatoso y especiado. Icono de California.</div><span class="item-tag">✦ Selección sommelier</span></div>
+      <div class="menu-item"><div class="menu-item-top"><div class="item-name">Veuve Clicquot Rosé</div><div class="item-price">$95</div></div><div class="item-desc">Champagne brut rosé. Burbujas finas, frutos rojos, brioche y una frescura incomparable.</div><span class="item-tag">◈ Para celebrar</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- GALLERY -->
+<section class="gallery-section reveal" id="galeria">
+  <div class="section-label">— Vive la experiencia —</div>
+  <h2 class="section-title">Nuestra Galería</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&amp;q=90')"><img src="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/photo-1414235077428-338989a2e8c0.jpg" alt="Salón principal"></div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&amp;q=90')"><img src="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/photo-1504674900247-0877df9cc836.jpg" alt="Plato principal"></div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1200&amp;q=90')"><img src="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/photo-1550966871-3ed3cdb5ed0c.jpg" alt="Bar de vinos"></div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1200&amp;q=90')"><img src="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/photo-1600891964092-4316c288032e.jpg" alt="Postre"></div>
+    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1200&amp;q=90')"><img src="Maison%20Dor%C3%A9e%20%E2%80%94%20Alta%20Cocina_files/photo-1466978913421-dad2ebd01d17.jpg" alt="Ambiente nocturno"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- EXPERIENCE -->
+<section class="experience reveal" id="nosotros">
+  <div class="section-label">— Por qué elegirnos —</div>
+  <h2 class="section-title">La experiencia completa</h2>
+  <div class="exp-grid">
+    <div class="exp-item"><span class="exp-icon">🍷</span><div class="exp-title">Sommelier propio</div><div class="exp-text">Más de 300 etiquetas seleccionadas personalmente. Maridaje exclusivo diseñado para cada plato de tu menú.</div></div>
+    <div class="exp-item"><span class="exp-icon">👨‍🍳</span><div class="exp-title">Chef estrella Michelin</div><div class="exp-text">15 años de experiencia en las mejores cocinas de Europa y América Latina. Cada plato, una firma.</div></div>
+    <div class="exp-item"><span class="exp-icon">🕯️</span><div class="exp-title">Salones privados</div><div class="exp-text">Espacios íntimos para cenas corporativas, aniversarios y celebraciones especiales. Capacidad para 6-30 personas.</div></div>
+  </div>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+  <div class="section-label">— Lo que dicen nuestros huéspedes —</div>
+  <h2 class="section-title">Reseñas</h2>
+  <div class="test-grid">
+    <div class="test-card"><div class="quote-mark">"</div><div class="test-stars">★★★★★</div><div class="test-quote">Una velada perfecta. El foie gras y el Wellington fueron simplemente extraordinarios. El servicio, impecable.</div><div class="test-author">— María C., Santo Domingo</div></div>
+    <div class="test-card"><div class="quote-mark">"</div><div class="test-stars">★★★★★</div><div class="test-quote">Celebramos nuestro aniversario aquí y fue mágico. El sommelier eligió los vinos perfectos para cada plato.</div><div class="test-author">— Roberto &amp; Ana, San Pedro</div></div>
+    <div class="test-card"><div class="quote-mark">"</div><div class="test-stars">★★★★★</div><div class="test-quote">El mejor restaurante del país sin duda. La langosta y el soufflé de chocolate son imperdibles. Volveré pronto.</div><div class="test-author">— Carlos M., Santiago</div></div>
+  </div>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
+<!-- RESERVATION -->
+<section class="reservation reveal" id="reservas">
+  <div class="section-label">— Asegura tu lugar —</div>
+  <h2 class="section-title">Reserva tu mesa</h2>
+  <div class="res-wrap">
+    <div class="res-info">
+      <h3>Una noche<br><em style="font-family:'Playfair Display',serif;color:var(--gold);font-style:italic;">inolvidable</em><br>te espera</h3>
+      <p>Reserva con al menos 24 horas de anticipación. Para grupos de más de 8 personas, contáctanos directamente.</p>
+      <div class="res-hours">
+        <p>Martes — Jueves <span>7:00pm – 11:00pm</span></p>
+        <p>Viernes — Sábado <span>6:00pm – 12:00am</span></p>
+        <p>Domingo <span>1:00pm – 9:00pm</span></p>
+        <p>Lunes <span>Cerrado</span></p>
+      </div>
+    </div>
+    <div>
+      <input class="inp" id="r-nombre" type="text" placeholder="Nombre completo" required="">
+      <input class="inp" id="r-email" type="email" placeholder="Correo electrónico">
+      <input class="inp" id="r-tel" type="tel" placeholder="Teléfono / WhatsApp">
+      <div class="inp-row">
+        <input class="inp" id="r-fecha" type="date">
+        <input class="inp" id="r-hora" type="time" min="13:00" max="23:00">
+      </div>
+      <div class="inp-row">
+        <select class="inp" id="r-personas">
+          <option value="" selected="selected">Personas</option>
+          <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+          <option>4 personas</option><option>5 personas</option><option>6 personas</option>
+          <option>7-10 personas</option><option>+10 personas</option>
+        </select>
+        <select class="inp" id="r-ocasion">
+          <option value="" selected="selected">Ocasión</option>
+          <option>Cena romántica</option><option>Aniversario</option><option>Cumpleaños</option>
+          <option>Negocio</option><option>Familiar</option><option>Otra</option>
+        </select>
+      </div>
+      <textarea class="inp" id="r-notas" rows="3" placeholder="Peticiones especiales, alergias, etc." style="resize:none;"></textarea>
+      <button class="btn-gold" style="width:100%;" onclick="enviarReserva()">Confirmar reservación</button>
+      <div class="form-msg" id="form-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section reveal" id="ubicacion">
+  <div class="section-label">— Encuéntranos —</div>
+  <h2 class="section-title">Nuestra ubicación</h2>
+  <div class="loc-grid">
+    <div class="loc-info">
+      <h3>Visítanos</h3>
+      <div class="loc-detail"><div class="loc-icon">📍</div><div class="loc-text"><strong>Dirección</strong>Av. George Washington 305, Gazcue, Santo Domingo.</div></div>
+      <div class="loc-detail"><div class="loc-icon">📞</div><div class="loc-text"><strong>Teléfono</strong>+1 (809) 555-0190</div></div>
+      <div class="loc-detail"><div class="loc-icon">✉️</div><div class="loc-text"><strong>Correo</strong>reservas@maisondoree.com</div></div>
+      <div class="loc-detail"><div class="loc-icon">🅿️</div><div class="loc-text"><strong>Estacionamiento</strong>Valet parking disponible sin costo adicional.</div></div>
+      <div style="margin-top:2rem;">
+        <a href="https://wa.me/18095550190?text=Hola,%20me%20gustar%C3%ADa%20hacer%20una%20reservaci%C3%B3n" target="_blank" class="btn-gold" style="display:inline-block;text-decoration:none;">WhatsApp directo</a>
+      </div>
+    </div>
+    <div class="map-box">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.5!2d-69.9312!3d18.4733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI4JzIzLjkiTiA2OcKwNTUnNTIuMyJX!5e0!3m2!1ses!2sdo!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);letter-spacing:3px;margin-bottom:1rem;">MAISON DORÉE</div>
+      <p>Alta cocina francesa en el corazón de Santo Domingo. Una experiencia gastronómica sin igual desde 1987.</p>
+      <div class="foot-social">
+        <a class="social-btn" href="#" title="Instagram">IG</a>
+        <a class="social-btn" href="#" title="Facebook">FB</a>
+        <a class="social-btn" href="#" title="TripAdvisor">TA</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Navegación</h4>
+      <a href="#menu">Menú</a>
+      <a href="#galeria">Galería</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#ubicacion">Ubicación</a>
+    </div>
+    <div class="foot-col">
+      <h4>Horarios</h4>
+      <p>Mar–Jue: 7:00pm – 11:00pm</p>
+      <p>Vie–Sáb: 6:00pm – 12:00am</p>
+      <p>Dom: 1:00pm – 9:00pm</p>
+      <p>Lunes: Cerrado</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-logo">MAISON DORÉE</div>
+    <div class="foot-copy">© 2025 Maison Dorée. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <div class="wa-tip">¿Reservas por WhatsApp?</div>
+  <a class="wa-btn" href="https://wa.me/18095550190?text=Hola,%20me%20gustar%C3%ADa%20hacer%20una%20reservaci%C3%B3n%20en%20Maison%20Dor%C3%A9e" target="_blank" title="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+  </a>
+</div>
+
+<script>
+// ===== MOBILE MENU =====
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// ===== MENU TABS =====
+function switchTab(el,panel){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(panel).classList.add('active');
+}
+
+// ===== LIGHTBOX =====
+function openLightbox(src){
+  document.getElementById('lightbox-img').src=src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+// ===== SCROLL REVEAL =====
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ===== RESERVATION FORM =====
+function enviarReserva(){
+  const nombre=document.getElementById('r-nombre').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const tel=document.getElementById('r-tel').value.trim();
+  const fecha=document.getElementById('r-fecha').value;
+  const hora=document.getElementById('r-hora').value;
+  const personas=document.getElementById('r-personas').value;
+  const ocasion=document.getElementById('r-ocasion').value;
+  const notas=document.getElementById('r-notas').value.trim();
+  const msg=document.getElementById('form-msg');
+
+  if(!nombre||!fecha||!hora||!personas){
+    msg.className='form-msg error';
+    msg.style.display='block';
+    msg.textContent='Por favor completa: nombre, fecha, hora y número de personas.';
+    return;
+  }
+
+  // WhatsApp message
+  const waNum='18095550190'; // ← CAMBIAR al número real
+  const waText=`🍽️ *Nueva Reservación — Maison Dorée*\n\n👤 Nombre: ${nombre}\n📅 Fecha: ${fecha}\n🕐 Hora: ${hora}\n👥 ${personas}\n🎉 Ocasión: ${ocasion||'No especificada'}\n📞 Tel: ${tel||'No indicado'}\n✉️ Email: ${email||'No indicado'}\n📝 Notas: ${notas||'Ninguna'}`;
+  const waUrl=`https://wa.me/${waNum}?text=${encodeURIComponent(waText)}`;
+
+  // Email mailto
+  const emailTo='reservas@maisondoree.com'; // ← CAMBIAR al correo real
+  const emailSub=encodeURIComponent(`Reservación: ${nombre} — ${fecha}`);
+  const emailBody=encodeURIComponent(`Nueva reservación\n\nNombre: ${nombre}\nFecha: ${fecha}\nHora: ${hora}\nPersonas: ${personas}\nOcasión: ${ocasion}\nTeléfono: ${tel}\nCorreo: ${email}\nNotas: ${notas}`);
+  const mailUrl=`mailto:${emailTo}?subject=${emailSub}&body=${emailBody}`;
+
+  // Open both
+  window.open(waUrl,'_blank');
+  setTimeout(()=>{ window.location.href=mailUrl; },800);
+
+  msg.className='form-msg success';
+  msg.style.display='block';
+  msg.textContent='✦ ¡Reservación enviada! Te contactaremos para confirmar.';
+
+  // Reset
+  setTimeout(()=>{
+    ['r-nombre','r-email','r-tel','r-fecha','r-hora','r-notas'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('r-personas').value='';
+    document.getElementById('r-ocasion').value='';
+  },1000);
+}
+
+// ===== NAV SCROLL EFFECT =====
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>60){nav.style.padding='0.8rem 4rem';}
+  else{nav.style.padding='1.2rem 4rem';}
+});
+</script>
+
+
+</body></html>
